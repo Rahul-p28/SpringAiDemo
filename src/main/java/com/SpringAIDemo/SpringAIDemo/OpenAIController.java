@@ -26,21 +26,21 @@ public class OpenAIController {
     Chat client  is not directly injected by spring
     It is done with the help of Chatmodel(like below)
      */
-//    public OpenAIController(OpenAiChatModel openAiChatModel) {
-//        this.chatClient = ChatClient.create(openAiChatModel);
-//    }
+    public OpenAIController(OpenAiChatModel openAiChatModel) {
+        this.chatClient = ChatClient.create(openAiChatModel);
+    }
 
     /*
      The below code we have added the Memory chat advisor to remember the context
      */
-    ChatMemory chatMemory = MessageWindowChatMemory.builder().build();
-    public OpenAIController(ChatClient.Builder builder) {
-
-        this.chatClient = builder
-                .defaultAdvisors(MessageChatMemoryAdvisor.builder(chatMemory)
-                        .build())
-                .build();
-    }
+//    ChatMemory chatMemory = MessageWindowChatMemory.builder().build();
+//    public OpenAIController(ChatClient.Builder builder) {
+//
+//        this.chatClient = builder
+//                .defaultAdvisors(MessageChatMemoryAdvisor.builder(chatMemory)
+//                        .build())
+//                .build();
+//    }
     /*
     ChatClient Builder is only used for single model in the application
  */
