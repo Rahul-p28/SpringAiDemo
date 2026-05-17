@@ -6,8 +6,11 @@ import org.springframework.ai.chat.memory.MessageWindowChatMemory;
 import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.chat.prompt.PromptTemplate;
+import org.springframework.ai.embedding.EmbeddingModel;
 import org.springframework.ai.openai.OpenAiChatModel;
 import org.springframework.ai.chat.memory.ChatMemory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -24,6 +27,13 @@ public class OpenAIController {
      */
 
     private ChatClient chatClient;
+
+
+    // to get the embeddings for the text
+    @Autowired
+    @Qualifier("openAiEmbeddingModel")
+    private EmbeddingModel  embeddingModel;
+
     /*
     Chat client  is not directly injected by spring
     It is done with the help of Chatmodel(like below)
@@ -105,5 +115,12 @@ public class OpenAIController {
                 .call()
                 .content();
         return response;
+    }
+
+
+    // Method to retrieve the embedding for the particular word
+    @PostMapping("/api/embedding/")
+    public float[] getEmbeddings(@RequestParam String text){
+        return embeddingModel.embed(text);
     }
 }
