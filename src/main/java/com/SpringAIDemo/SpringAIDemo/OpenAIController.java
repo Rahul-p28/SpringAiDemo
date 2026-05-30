@@ -2,6 +2,7 @@ package com.SpringAIDemo.SpringAIDemo;
 
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
+import org.springframework.ai.chat.client.advisor.vectorstore.QuestionAnswerAdvisor;
 import org.springframework.ai.chat.memory.MessageWindowChatMemory;
 import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.prompt.Prompt;
@@ -157,6 +158,18 @@ public class OpenAIController {
 //        return vectorStore.similaritySearch(text);
         return vectorStore.similaritySearch(SearchRequest.builder().query(text).topK(2).build());
         // fliters the top 2 similarity search
+    }
+
+
+    /*
+    Below is the rag implementation
+     */
+    @PostMapping("/api/ask")
+    public String getAnswerWithRag(@RequestParam String query){
+        return  chatClient.prompt(query)
+                .advisors(QuestionAnswerAdvisor.builder(vectorStore).build())
+                .call()
+                .content();
     }
 
 }
