@@ -20,11 +20,11 @@ public class DataInitialzier {
     private void loadData(){
         TextReader textReader = new TextReader(new ClassPathResource("product_details.txt"));
         TokenTextSplitter spliter = TokenTextSplitter.builder()
-//                .withChunkSize(500)
-//                .withMinChunkSizeChars(30)
-//                .withMinChunkLengthToEmbed(20)
-//                .withMaxNumChunks(500)
-//                .withKeepSeparator(true)
+                .withChunkSize(500)
+                .withMinChunkSizeChars(30)
+                .withMinChunkLengthToEmbed(20)
+                .withMaxNumChunks(500)
+                .withKeepSeparator(true)
                 .build(); // It spilts the document into multiple chunks,each chunk will be document
         List<Document>documents = spliter.split(textReader.get());
         // The above line
