@@ -16,7 +16,7 @@ public class DataInitialzier {
     @Autowired
     private VectorStore vectorStore;
 
-    @PostConstruct
+//    @PostConstruct
     private void loadData(){
         TextReader textReader = new TextReader(new ClassPathResource("product_details.txt"));
         TokenTextSplitter spliter = TokenTextSplitter.builder()
