@@ -1,8 +1,10 @@
 package com.SpringAIDemo.SpringAIDemo;
 
+import com.openai.models.audio.AudioResponseFormat;
 import org.springframework.ai.audio.transcription.AudioTranscriptionPrompt;
 import org.springframework.ai.audio.transcription.AudioTranscriptionResponse;
 import org.springframework.ai.openai.OpenAiAudioTranscriptionModel;
+import org.springframework.ai.openai.OpenAiAudioTranscriptionOptions;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -21,8 +23,13 @@ public class AudioController {
 
     @PostMapping("api/stt")
     public String speechToText(@RequestParam MultipartFile file) {
-        AudioTranscriptionPrompt audioTranscriptionPrompt = new AudioTranscriptionPrompt(file.getResource());
-        AudioTranscriptionResponse  audioTranscriptionResponse = openAiAudioTranscriptionModel.call(audioTranscriptionPrompt);
-        return audioTranscriptionResponse.getResult().getOutput();
+
+        OpenAiAudioTranscriptionOptions options = OpenAiAudioTranscriptionOptions.builder()
+                .language("kn") // Set the language
+                .responseFormat(AudioResponseFormat.SRT) // Provide the timestamp
+                .build();
+
+        AudioTranscriptionPrompt audioTranscriptionPrompt = new AudioTranscriptionPrompt(file.getResource(), options);
+        return openAiAudioTranscriptionModel.call(audioTranscriptionPrompt).getResult().getOutput();
     }
 }
