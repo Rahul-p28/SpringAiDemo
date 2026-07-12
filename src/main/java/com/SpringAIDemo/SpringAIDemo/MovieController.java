@@ -3,6 +3,7 @@ package com.SpringAIDemo.SpringAIDemo;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.chat.prompt.PromptTemplate;
+import org.springframework.ai.converter.BeanOutputConverter;
 import org.springframework.ai.converter.ListOutputConverter;
 import org.springframework.ai.openai.OpenAiChatModel;
 import org.springframework.core.convert.support.DefaultConversionService;
@@ -37,5 +38,27 @@ public class MovieController {
         ));
 
         return opCon.convert(chatClient.prompt(prompt).call().content());
+    }
+
+
+    @GetMapping("/movie")
+    public Movie getMovieData(@RequestParam String name){
+        String message = """
+                Get the best movie of {name}
+                {format}
+                """;
+
+        //We need to inform the bean output Converter about the type of class which the data needs to be formatted
+
+        BeanOutputConverter<Movie> opCon = new BeanOutputConverter<>(Movie.class);
+
+        PromptTemplate template = new PromptTemplate(message);
+        Prompt prompt =  template.create(Map.of(
+                "name",name,
+                "format", opCon.getFormat()
+        ));
+
+        return opCon.convert(chatClient.prompt(prompt).call().content());
+
     }
 }
