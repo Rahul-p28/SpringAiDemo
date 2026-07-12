@@ -3,6 +3,7 @@ package com.SpringAIDemo.SpringAIDemo;
 import com.openai.models.audio.AudioResponseFormat;
 import org.springframework.ai.audio.transcription.AudioTranscriptionPrompt;
 import org.springframework.ai.audio.transcription.AudioTranscriptionResponse;
+import org.springframework.ai.openai.OpenAiAudioSpeechModel;
 import org.springframework.ai.openai.OpenAiAudioTranscriptionModel;
 import org.springframework.ai.openai.OpenAiAudioTranscriptionOptions;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -15,8 +16,11 @@ public class AudioController {
 
     private OpenAiAudioTranscriptionModel openAiAudioTranscriptionModel;
 
-    public AudioController(OpenAiAudioTranscriptionModel openAiAudioSpeechModel) {
-        this.openAiAudioTranscriptionModel = openAiAudioSpeechModel;
+    private OpenAiAudioSpeechModel  openAiAudioSpeechModel;
+
+    public AudioController(OpenAiAudioTranscriptionModel openAiAudioTranscriptionModel,OpenAiAudioSpeechModel openAiAudioSpeechModel) {
+        this.openAiAudioTranscriptionModel = openAiAudioTranscriptionModel;
+        this.openAiAudioSpeechModel = openAiAudioSpeechModel;
     }
 
 
@@ -31,5 +35,11 @@ public class AudioController {
 
         AudioTranscriptionPrompt audioTranscriptionPrompt = new AudioTranscriptionPrompt(file.getResource(), options);
         return openAiAudioTranscriptionModel.call(audioTranscriptionPrompt).getResult().getOutput();
+    }
+
+
+    @PostMapping("api/tts")
+    public byte[] textToSpeech(@RequestParam String text) {
+       return  openAiAudioSpeechModel.call(text);
     }
 }
